@@ -1,0 +1,34 @@
+name: api-kaoutal-dev
+version: '3'
+
+services:
+  backend-dev:
+    build:
+      context: .
+      target: build
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    restart: always
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: npm run start:dev
+    depends_on:
+      - db
+  db:
+    image: postgres:17-alpine
+    ports:
+      - 5432:5432
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - db_data-dev:${PGDATA}
+
+volumes:
+  db_data-dev:
