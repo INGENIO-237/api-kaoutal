@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  firstname  String?
+  lastname   String?
+  email      String   @unique
+  bio        String?
+  followers  Follow[] @relation("followers")
+  followings Follow[] @relation("followings")
+}
+
+enum FollowStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model Follow {
+  id         String       @id @default(uuid())
+  followee   User         @relation(name: "followers", fields: [followeeId], references: [id])
+  followeeId String
+  follower   User         @relation(name: "followings", fields: [followerId], references: [id])
+  followerId String
+  status     FollowStatus @default(PENDING)
+}
