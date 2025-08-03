@@ -20,10 +20,8 @@
   },
 
   "watchOptions": {
-    "watchFile": "useFsEvents",
-    "watchDirectory": "useFsEvents",
-    "synchronousWatchDirectory": true,
-    "fallbackPolling": "dynamicPriority",
+    "watchFile": "dynamicPriorityPolling",
+    "watchDirectory": "dynamicPriorityPolling",
     "excludeDirectories": ["**/node_modules", "dist"],
   }
 }
